@@ -156,6 +156,7 @@ protegida de cancelamento: se o cliente HTTP desistir, o workflow termina mesmo 
 | `pedido_recebido` | API | o texto do RH |
 | `consulta_diretorio` | nós que usam o MCP | ferramenta, argumentos e se encontrou |
 | `chamada_ao_modelo` | plugin (`after_model_callback`) | modelo que respondeu, duração, tokens e o texto bruto |
+| `erro_do_modelo` | plugin (`on_model_error_callback`) | agente, modelo e erro de cada chamada ao modelo que falhou (timeout, 503 etc.) antes do modelo de reserva |
 | `pedido_estruturado` | nó `conferir_pedido` | o que o agente extraiu e o que foi conferido no diretório, com os campos que faltam |
 | `pergunta_ao_rh`, `aprovacao_solicitada` | plugin (`on_event_callback`) | id da pendência, mensagem, gestor e acessos sensíveis |
 | `resposta_do_rh`, `resposta_do_gestor` | plugin (`on_user_message_callback`) | a resposta recebida pela API |
@@ -409,7 +410,7 @@ Copie `.env.example` para `.env` e preencha a chave. As demais variáveis são o
 | `ESTEIRA_PORTA` | `8000` | porta da API |
 | `ESTEIRA_MODELO` | `gemini-3.1-flash-lite-preview` | modelo do agente |
 | `ESTEIRA_MODELOS_RESERVA` | `gemini-3-flash-preview,gemini-flash-latest` | modelos tentados quando o principal falha |
-| `ESTEIRA_TIMEOUT_MODELO_S` | `20` | prazo de cada chamada ao modelo, em segundos |
+| `ESTEIRA_TIMEOUT_MODELO_S` | `20` | prazo de cada chamada ao modelo, em segundos. Se o Gemini estiver sobrecarregado (muitos 503/504 ou timeouts na trilha), use `60` |
 | `NIMBUS_SISTEMAS_URL` | `http://localhost:8100` | sistemas simulados |
 | `NIMBUS_DIRETORIO_URL` | `http://localhost:8765/mcp` | servidor MCP do diretório |
 
